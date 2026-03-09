@@ -1,0 +1,9 @@
+{
+  "enabledCssSnippets": [
+    "accretion-disk",
+    "base-blackhole",
+    "energy-jets",
+    "yaml-quasars"
+  ],
+  "theme": "obsidian"
+}

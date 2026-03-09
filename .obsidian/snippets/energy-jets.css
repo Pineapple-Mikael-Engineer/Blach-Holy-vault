@@ -1,0 +1,232 @@
+/* ═══════════════════════════════════════════════════════════════
+   ENERGY-JETS.CSS
+   Elementos interactivos — Jets relativistas de energía
+   Hover · Focus · Animaciones · Transiciones
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   1. LINKS: CHORROS RELATIVISTAS
+   El hover encendido como un jet de partículas
+   ══════════════════════════════════════════ */
+.theme-dark a:hover,
+.theme-dark .internal-link:hover {
+  /* Titileo de estrella: 3 pulsos rápidos al entrar */
+  animation: jet-burst 0.65s ease-out forwards;
+}
+
+@keyframes jet-burst {
+  0%   { text-shadow: none; }
+  18%  { text-shadow: 0 0 12px rgba(74,226,255,1), 0 0 28px rgba(74,226,255,0.55); }
+  35%  { text-shadow: 0 0 6px rgba(74,226,255,0.6); }
+  55%  { text-shadow: 0 0 18px rgba(74,226,255,0.9), 0 0 40px rgba(74,226,255,0.40); }
+  75%  { text-shadow: 0 0 8px rgba(74,226,255,0.65); }
+  100% { text-shadow: 0 0 12px rgba(74,226,255,0.55), 0 0 24px rgba(74,226,255,0.22); }
+}
+
+/* ══════════════════════════════════════════
+   2. FADE-IN DE NOTAS (transición tipo obturador)
+   ══════════════════════════════════════════ */
+.theme-dark .markdown-preview-view {
+  animation: note-open 0.35s cubic-bezier(0.22,0.61,0.36,1) forwards;
+}
+
+@keyframes note-open {
+  from {
+    opacity:   0;
+    transform: translateY(6px);
+    filter:    brightness(0.4);
+  }
+  to {
+    opacity:   1;
+    transform: translateY(0);
+    filter:    brightness(1);
+  }
+}
+
+/* ══════════════════════════════════════════
+   3. PANEL ACTIVO: Halo del disco
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-leaf.mod-active .workspace-leaf-content {
+  box-shadow: inset 0 0 0 1px rgba(74,226,255,0.04);
+  transition: box-shadow 0.5s ease;
+}
+
+/* Pestaña activa: línea de energía */
+.theme-dark .workspace-tab-header.is-active {
+  border-top:   1px solid #4ae2ff !important;
+  box-shadow:   0 -1px 0 0 #4ae2ff, 0 -4px 16px rgba(74,226,255,0.15);
+  transition:   all 0.3s ease;
+}
+
+/* ══════════════════════════════════════════
+   4. SEARCH / INPUTS: Halo de evento
+   ══════════════════════════════════════════ */
+.theme-dark input:focus,
+.theme-dark textarea:focus,
+.theme-dark .search-input:focus,
+.theme-dark .prompt-input:focus {
+  outline:      none !important;
+  border-color: rgba(74,226,255,0.50) !important;
+  box-shadow:
+    0 0 0 2px rgba(74,226,255,0.10),
+    0 0 20px rgba(74,226,255,0.12),
+    inset 0 0 8px rgba(74,226,255,0.03);
+  transition:   all 0.3s ease;
+}
+
+/* Quick Switcher */
+.theme-dark .prompt-input {
+  background:   #000000;
+  border-bottom:1px solid rgba(74,226,255,0.15);
+  font-family:  var(--font-interface-theme);
+  font-size:    1.1em;
+  color:        #f0f6fc;
+}
+
+/* Resultado del Quick Switcher */
+.theme-dark .suggestion-item.is-selected {
+  background:   rgba(74,226,255,0.08);
+  color:        #4ae2ff;
+}
+
+/* ══════════════════════════════════════════
+   5. RESALTADO DE BÚSQUEDA
+   ══════════════════════════════════════════ */
+.theme-dark mark,
+.theme-dark .markdown-rendered mark,
+.theme-dark .search-result-file-matched-text {
+  background:   rgba(74,226,255,0.15);
+  color:        #ffffff;
+  border-radius:var(--radius-s);
+  padding:      0.03em 0.18em;
+  box-shadow:   0 0 6px rgba(74,226,255,0.10);
+}
+
+/* ══════════════════════════════════════════
+   6. MODAL: Emerge de la negrura
+   ══════════════════════════════════════════ */
+.theme-dark .modal,
+.theme-dark .menu {
+  animation: modal-event-horizon 0.28s cubic-bezier(0.22,0.68,0,1.1) forwards;
+}
+
+@keyframes modal-event-horizon {
+  from {
+    opacity:   0;
+    transform: scale(0.94) translateY(-10px);
+    filter:    brightness(0.3);
+  }
+  to {
+    opacity:   1;
+    transform: scale(1) translateY(0);
+    filter:    brightness(1);
+  }
+}
+
+/* ══════════════════════════════════════════
+   7. RIBBON (barra izquierda)
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-ribbon {
+  background:  #000000;
+  border-right:1px solid #0a0a0a;
+}
+.theme-dark .workspace-ribbon-action {
+  color:       #303840;
+  transition:  all 0.2s ease;
+}
+.theme-dark .workspace-ribbon-action:hover {
+  color:       #4ae2ff;
+  text-shadow: 0 0 8px rgba(74,226,255,0.4);
+}
+
+/* ══════════════════════════════════════════
+   8. FOCUS-VISIBLE: Accesibilidad + estilo
+   ══════════════════════════════════════════ */
+.theme-dark :focus-visible {
+  outline:        1px solid rgba(74,226,255,0.50);
+  outline-offset: 2px;
+  border-radius:  var(--radius-s);
+}
+
+/* ══════════════════════════════════════════
+   9. SCROLLBAR: Jet de energía
+   ══════════════════════════════════════════ */
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: #0f0f18;
+  transition: background 0.3s ease;
+}
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: #2a7fff;
+  box-shadow: 0 0 8px rgba(42,127,255,0.6);
+}
+
+/* ══════════════════════════════════════════
+   10. PROGRESS BAR
+   ══════════════════════════════════════════ */
+.theme-dark .progress-bar {
+  background:    #050505;
+  border-radius: var(--radius-s);
+  overflow:      hidden;
+}
+.theme-dark .progress-bar-fill {
+  background:  linear-gradient(90deg, #2a7fff, #4ae2ff);
+  box-shadow:  0 0 10px rgba(74,226,255,0.4);
+  animation:   jet-flow 1.5s linear infinite;
+}
+@keyframes jet-flow {
+  0%  { filter: brightness(0.85); }
+  50% { filter: brightness(1.25); }
+  100%{ filter: brightness(0.85); }
+}
+
+/* ══════════════════════════════════════════
+   11. TAGS: Pulsar al hover
+   ══════════════════════════════════════════ */
+.theme-dark .tag:hover {
+  animation: tag-pulse 0.4s ease-out forwards;
+}
+@keyframes tag-pulse {
+  0%   { box-shadow: 0 0 0   rgba(74,226,255,0); }
+  50%  { box-shadow: 0 0 12px rgba(74,226,255,0.30); }
+  100% { box-shadow: 0 0 8px  rgba(74,226,255,0.18); }
+}
+
+/* ══════════════════════════════════════════
+   12. PROPERTIES / METADATA VIEW
+   ══════════════════════════════════════════ */
+.theme-dark .metadata-container {
+  background:    rgba(5,8,20,0.9);
+  border:        1px solid rgba(74,226,255,0.10);
+  border-radius: var(--radius-m);
+  margin-bottom: 1.5em;
+  box-shadow:    0 0 20px rgba(0,0,0,0.9), inset 0 0 30px rgba(0,5,15,0.5);
+}
+.theme-dark .metadata-property-key {
+  color:          #404858;
+  font-family:    var(--font-monospace-theme);
+  font-size:      0.76em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.theme-dark .metadata-property-value {
+  color:       #9ab8cc;
+  font-family: var(--font-monospace-theme);
+  font-size:   0.87em;
+}
+
+/* ══════════════════════════════════════════
+   13. PANEL HOVER (hover sobre item de archivo)
+   ══════════════════════════════════════════ */
+.theme-dark .nav-file-title:hover,
+.theme-dark .nav-folder-title:hover {
+  color: #c0d8f0;
+  transition: color 0.2s ease;
+}
+
+/* ══════════════════════════════════════════
+   14. SEPARADOR DE PANELES
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-leaf-resize-handle:hover {
+  background: rgba(74,226,255,0.10);
+  box-shadow: 0 0 6px rgba(74,226,255,0.08);
+}

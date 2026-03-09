@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════════
+   COSMIC-DUST.CSS
+   Estrellas tenues — Polvo cósmico en el vacío
+   UNA sola capa · Opacidad 0.15 · Sin espectáculo
+   Solo se nota cuando dejas de leer
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   CAPA ÚNICA DE ESTRELLAS
+   Posición fija, pointer-events none
+   Drift ultralento: 90 segundos por ciclo
+   ══════════════════════════════════════════ */
+.theme-dark .workspace::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.15;
+
+  /* 48 puntos blancos distribuidos — tamaño entre 0.8px y 1.2px */
+  background-image:
+    /* Puntos 1px */
+    radial-gradient(1px 1px at  4%  6%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 11% 22%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 17% 48%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 23% 81%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 29% 13%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 67%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 41% 34%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 46% 90%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 52%  2%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 55%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 64% 28%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 74%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 76% 17%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 82% 62%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 88%  9%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 94% 43%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at  7% 39%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 13% 86%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 19% 60%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 26% 28%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 32% 95%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 38%  5%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 44% 51%, #ffffff 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 77%, #ffffff 0%, transparent 100%),
+    /* Puntos más pequeños (0.8px — casi imperceptibles) */
+    radial-gradient(0.8px 0.8px at  8% 15%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 21% 70%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 33% 38%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 47%  8%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 55% 82%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 67% 44%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 79% 23%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 91% 68%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at  3% 55%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 15% 33%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 27% 92%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 40% 19%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 53% 64%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 61%  3%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 73% 57%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 85% 88%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 97% 31%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at  6% 76%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 18% 47%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 30%  1%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 42% 84%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 57% 36%, #ccddff 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 69% 13%, #ccddff 0%, transparent 100%);
+
+  /* Deriva ultralenta — 90 segundos */
+  animation: cosmic-dust-drift 90s linear infinite;
+}
+
+@keyframes cosmic-dust-drift {
+  from { background-position: 0px 0px; }
+  to   { background-position: 80px 40px; }
+}
+
+/* ══════════════════════════════════════════
+   VARIANTE: Sin animación (para preferir)
+   Activar con: body.reduce-motion .theme-dark
+   ══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .theme-dark .workspace::before {
+    animation: none;
+  }
+}
+
+/* ══════════════════════════════════════════
+   FONDO SIDEBAR: Absolutamente negro
+   Las estrellas no compiten con la navegación
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-ribbon::before,
+.theme-dark .nav-header::before {
+  /* Sin estrellas en sidebar */
+  display: none;
+}
+
+/* ══════════════════════════════════════════
+   GRADIENTE RADIAL MUY SUTIL en el fondo
+   Solo en el área de contenido — da sensación
+   de profundidad espacial sin color visible
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-leaf-content::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 50%,
+      rgba(5,10,25,0.30) 0%,
+      rgba(0,0,0,0)     60%,
+      rgba(0,0,0,0.25) 100%
+    );
+}
+
+/* ══════════════════════════════════════════
+   INSTRUCCIÓN DE AJUSTE DE BRILLO
+   Para aumentar opacidad de estrellas:
+     cambiar opacity: 0.15 → 0.25 (más visibles)
+   Para reducirlas aún más:
+     cambiar opacity: 0.15 → 0.08 (apenas fantasmas)
+   Para eliminarlas completamente:
+     .theme-dark .workspace::before { display: none; }
+   ══════════════════════════════════════════ */

@@ -1,0 +1,387 @@
+/* ═══════════════════════════════════════════════════════════════
+   BASE-BLACKHOLE.CSS
+   Obsidian Vault: Astronomía & Astrofísica — Black Hole Edition
+   Negro absoluto · Contraste extremo · Event Horizon UI
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+/* ══════════════════════════════════════════
+   VARIABLES GLOBALES — EL VACÍO CUÁNTICO
+   ══════════════════════════════════════════ */
+.theme-dark {
+
+  /* ── FONDOS: Negrura del horizonte de sucesos ── */
+  --color-base-00:  #000000;   /* negro absoluto */
+  --color-base-05:  #030303;   /* casi negro */
+  --color-base-10:  #050505;   /* apenas diferenciable */
+  --color-base-20:  #080808;
+  --color-base-25:  #0a0a0a;
+  --color-base-30:  #0f0f12;   /* toque infinitesimal de azul */
+  --color-base-35:  #141418;
+  --color-base-40:  #1a1a20;
+  --color-base-50:  #252530;
+  --color-base-60:  #383845;
+  --color-base-70:  #505060;
+  --color-base-100: #f0f6fc;
+
+  /* ── TEXTOS: Estrellas en la negrura ── */
+  --text-normal:         #f0f6fc;   /* blanco azulado puro */
+  --text-muted:          #7090a8;   /* luz lejana */
+  --text-faint:          #404858;   /* al borde de desaparecer */
+  --text-on-accent:      #000000;
+  --text-accent:         #4ae2ff;   /* cian eléctrico */
+  --text-accent-hover:   #80eeff;   /* cian encendido */
+
+  /* ── ACENTOS: Jets relativistas ── */
+  --accent-primary:      #4ae2ff;   /* cian eléctrico */
+  --accent-secondary:    #2a7fff;   /* azul eléctrico */
+  --accent-tertiary:     #80b4ff;   /* azul medio */
+  --accent-pale:         #b0d4ff;
+
+  /* ── Acentos cálidos YAML: cuásares ── */
+  --accent-star:         #ffd966;   /* amarillo Sirio */
+  --accent-red-giant:    #ff6b6b;   /* rojo energético */
+  --accent-antares:      #ffb86b;   /* naranja caliente */
+  --accent-nebula-violet:#c77dff;   /* violeta brillante */
+  --accent-galaxy-cyan:  #4ae2ff;   /* cian profundo */
+  --accent-planet-amber: #ff9f4b;   /* ámbar Júpiter */
+  --accent-satellite:    #a0b8cc;   /* metálico */
+  --accent-constellation:#f0f0ff;   /* blanco estelar */
+  --accent-concept:      #7eb8ff;   /* azul académico */
+  --accent-obs:          #7dff9f;   /* verde cuaderno */
+
+  /* ── SUPERFICIES UI ── */
+  --background-primary:          #000000;
+  --background-primary-alt:      #030303;
+  --background-secondary:        #030303;
+  --background-secondary-alt:    #070708;
+  --background-modifier-border:  #1a1a20;
+  --background-modifier-form-field: #050505;
+  --background-modifier-hover:   rgba(74,226,255,0.04);
+  --background-modifier-active-hover: rgba(74,226,255,0.08);
+
+  /* ── NAV / SIDEBAR ── */
+  --nav-item-color:              #506070;
+  --nav-item-color-hover:        #a0b8cc;
+  --nav-item-color-active:       #4ae2ff;
+  --nav-item-background-hover:   rgba(74,226,255,0.05);
+  --nav-item-background-active:  rgba(74,226,255,0.09);
+
+  /* ── DIVISORES ── */
+  --divider-color:               #0f0f12;
+  --divider-color-hover:         #1a1a20;
+
+  /* ── SCROLL ── */
+  --scrollbar-bg:                #000000;
+  --scrollbar-thumb-bg:          #1a1a20;
+  --scrollbar-active-thumb-bg:   #2a7fff;
+
+  /* ── BORDES ── */
+  --radius-s:  3px;
+  --radius-m:  6px;
+  --radius-l:  10px;
+  --radius-xl: 16px;
+
+  /* ── TIPOGRAFÍA ── */
+  --font-text-theme:     'Source Serif 4', Georgia, serif;
+  --font-interface-theme:'Outfit', sans-serif;
+  --font-monospace-theme:'JetBrains Mono', monospace;
+  --font-text-size:      16px;
+  --line-height-normal:  1.75;
+
+  /* ── EFECTOS ── */
+  --glow-cyan:    rgba(74,226,255,0.35);
+  --glow-blue:    rgba(42,127,255,0.30);
+  --glow-accent:  rgba(74,226,255,0.20);
+
+  /* ── SOMBRAS: Sin suavidad, solo profundidad ── */
+  --shadow-s:  0 2px 6px  rgba(0,0,0,0.9);
+  --shadow-m:  0 4px 16px rgba(0,0,0,0.95);
+  --shadow-l:  0 8px 32px rgba(0,0,0,1.0);
+}
+
+/* ══════════════════════════════════════════
+   CUERPO Y FONDO — NEGRO ABSOLUTO
+   ══════════════════════════════════════════ */
+body.theme-dark,
+.theme-dark .app-container {
+  background-color: #000000;
+  font-family: var(--font-text-theme);
+  font-size:   var(--font-text-size);
+  line-height: var(--line-height-normal);
+  color:       var(--text-normal);
+}
+
+.theme-dark .workspace-leaf {
+  background: #000000;
+}
+
+.theme-dark .workspace-leaf-content {
+  background: #000000;
+}
+
+/* ══════════════════════════════════════════
+   TIPOGRAFÍA — NÍTIDA, SIN SUAVIZADO EXCESIVO
+   ══════════════════════════════════════════ */
+.theme-dark .markdown-rendered,
+.theme-dark .cm-content {
+  font-family:  var(--font-text-theme);
+  font-size:    var(--font-text-size);
+  line-height:  var(--line-height-normal);
+  color:        var(--text-normal);
+  font-weight:  300;
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme-dark .markdown-rendered strong,
+.theme-dark .cm-strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.theme-dark .markdown-rendered em,
+.theme-dark .cm-em {
+  font-style: italic;
+  color: #c0d8f0;
+}
+
+/* ══════════════════════════════════════════
+   ENLACES — JETS RELATIVISTAS
+   ══════════════════════════════════════════ */
+.theme-dark a,
+.theme-dark .internal-link {
+  color:           var(--accent-primary);
+  text-decoration: none;
+  border-bottom:   1px solid rgba(74,226,255,0.20);
+  transition:      all 0.25s ease;
+}
+
+.theme-dark a:hover,
+.theme-dark .internal-link:hover {
+  color:        #80eeff;
+  border-color: rgba(74,226,255,0.70);
+  text-shadow:  0 0 10px rgba(74,226,255,0.55),
+                0 0 22px rgba(74,226,255,0.25);
+}
+
+.theme-dark a.external-link {
+  color:        var(--accent-tertiary);
+  border-bottom-style: dashed;
+  border-color: rgba(128,180,255,0.25);
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════ */
+.theme-dark ::-webkit-scrollbar { width: 4px; height: 4px; }
+.theme-dark ::-webkit-scrollbar-track { background: transparent; }
+.theme-dark ::-webkit-scrollbar-thumb {
+  background:    #1a1a20;
+  border-radius: 2px;
+}
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: #2a7fff;
+  box-shadow: 0 0 6px rgba(42,127,255,0.5);
+}
+
+/* ══════════════════════════════════════════
+   INTERFAZ: Sidebar, ribbons, tabs
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-ribbon,
+.theme-dark .nav-header {
+  background:  #030303;
+  border-right:1px solid #0f0f12;
+}
+
+.theme-dark .workspace-tab-header-container {
+  background:  #000000;
+  border-bottom:1px solid #0f0f12;
+}
+
+.theme-dark .workspace-tab-header {
+  background:  transparent;
+  border:      none;
+  color:       var(--text-faint);
+  font-family: var(--font-interface-theme);
+  font-size:   0.75em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.theme-dark .workspace-tab-header.is-active {
+  color:        #c0d8f0;
+  border-top:   1px solid var(--accent-primary) !important;
+  background:   rgba(74,226,255,0.03);
+}
+
+.theme-dark .nav-folder-title,
+.theme-dark .nav-file-title {
+  font-family: var(--font-interface-theme);
+  font-size:   0.83em;
+  font-weight: 400;
+  color:       #506070;
+}
+
+.theme-dark .nav-file-title.is-active {
+  color:      var(--accent-primary);
+  background: rgba(74,226,255,0.06);
+}
+
+/* ══════════════════════════════════════════
+   STATUS BAR
+   ══════════════════════════════════════════ */
+.theme-dark .status-bar {
+  background:     #000000;
+  border-top:     1px solid #0f0f12;
+  font-family:    var(--font-interface-theme);
+  font-size:      0.70em;
+  color:          #404858;
+  letter-spacing: 0.05em;
+}
+
+/* ══════════════════════════════════════════
+   SELECCIÓN Y CURSOR
+   ══════════════════════════════════════════ */
+.theme-dark ::selection {
+  background: rgba(74,226,255,0.18);
+  color:      #ffffff;
+}
+
+.theme-dark .cm-cursor {
+  border-left: 2px solid var(--accent-primary) !important;
+  box-shadow:  0 0 8px rgba(74,226,255,0.6);
+}
+
+/* ══════════════════════════════════════════
+   SEPARADOR DE PANELES
+   ══════════════════════════════════════════ */
+.theme-dark .workspace-leaf-resize-handle {
+  background: transparent;
+  transition: background 0.2s ease;
+}
+.theme-dark .workspace-leaf-resize-handle:hover {
+  background: rgba(74,226,255,0.12);
+}
+
+/* ══════════════════════════════════════════
+   MODAL Y MENÚS
+   ══════════════════════════════════════════ */
+.theme-dark .modal,
+.theme-dark .menu {
+  background:    #050505;
+  border:        1px solid #1a1a20;
+  border-radius: var(--radius-l);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,1),
+    0 0 0 1px rgba(74,226,255,0.05),
+    0 0 30px rgba(0,0,0,0.9);
+}
+
+.theme-dark .menu-item {
+  font-family: var(--font-interface-theme);
+  font-size:   0.85em;
+  color:       #a0b8cc;
+}
+.theme-dark .menu-item:hover {
+  background: rgba(74,226,255,0.07);
+  color:      #f0f6fc;
+}
+
+/* ══════════════════════════════════════════
+   INPUTS Y SEARCH
+   ══════════════════════════════════════════ */
+.theme-dark input[type="text"],
+.theme-dark input[type="search"],
+.theme-dark .search-input {
+  background:    #050505;
+  border:        1px solid #1a1a20;
+  color:         var(--text-normal);
+  font-family:   var(--font-interface-theme);
+  border-radius: var(--radius-m);
+}
+
+.theme-dark input:focus,
+.theme-dark .search-input:focus {
+  outline:      none;
+  border-color: rgba(74,226,255,0.45);
+  box-shadow:
+    0 0 0 2px rgba(74,226,255,0.10),
+    0 0 20px rgba(74,226,255,0.10);
+}
+
+/* ══════════════════════════════════════════
+   TAGS
+   ══════════════════════════════════════════ */
+.theme-dark .tag {
+  background:     rgba(74,226,255,0.06);
+  border:         1px solid rgba(74,226,255,0.18);
+  border-radius:  var(--radius-s);
+  color:          #4ae2ff;
+  font-family:    var(--font-interface-theme);
+  font-size:      0.72em;
+  letter-spacing: 0.05em;
+  padding:        0.12em 0.5em;
+  text-decoration:none;
+  transition:     all 0.2s ease;
+}
+.theme-dark .tag:hover {
+  background:   rgba(74,226,255,0.12);
+  border-color: rgba(74,226,255,0.45);
+  box-shadow:   0 0 8px rgba(74,226,255,0.18);
+}
+
+/* ══════════════════════════════════════════
+   CHECKBOX (observaciones)
+   ══════════════════════════════════════════ */
+.theme-dark input[type="checkbox"] {
+  appearance:    none;
+  width:         13px;
+  height:        13px;
+  border:        1px solid rgba(74,226,255,0.25);
+  border-radius: 2px;
+  background:    #000000;
+  cursor:        pointer;
+  vertical-align:middle;
+  position:      relative;
+  transition:    all 0.2s ease;
+}
+.theme-dark input[type="checkbox"]:checked {
+  background:   rgba(74,226,255,0.15);
+  border-color: rgba(74,226,255,0.70);
+  box-shadow:   0 0 8px rgba(74,226,255,0.25);
+}
+.theme-dark input[type="checkbox"]:checked::after {
+  content:  '✓';
+  position: absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size: 8px;
+  color: #4ae2ff;
+  font-weight:700;
+}
+
+/* ══════════════════════════════════════════
+   TOOLTIP
+   ══════════════════════════════════════════ */
+.theme-dark .tooltip {
+  background:     #050505;
+  border:         1px solid rgba(74,226,255,0.18);
+  border-radius:  var(--radius-s);
+  color:          #c0d8f0;
+  font-family:    var(--font-interface-theme);
+  font-size:      0.75em;
+  box-shadow:     0 4px 20px rgba(0,0,0,1), 0 0 10px rgba(74,226,255,0.06);
+}
+
+/* ══════════════════════════════════════════
+   MODO NIGHTVISION (toggle con clase .nightvision)
+   ══════════════════════════════════════════ */
+body.nightvision.theme-dark {
+  --text-normal:    #8aaabb;
+  --text-muted:     #405060;
+  --text-accent:    #3ab8cc;
+  --accent-primary: #3ab8cc;
+  filter: brightness(0.75) saturate(0.7);
+}

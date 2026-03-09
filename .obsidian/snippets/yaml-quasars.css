@@ -1,0 +1,277 @@
+/* ═══════════════════════════════════════════════════════════════
+   YAML-QUASARS.CSS
+   Colores por tipo de objeto astronómico — Cuásares lejanos
+   Activación: cssclasses: [tipo-estrella] en frontmatter
+   ═══════════════════════════════════════════════════════════════
+
+   TIPOS DISPONIBLES:
+     tipo-estrella      → amarillo Sirio    #ffd966
+     tipo-nebulosa      → violeta brillante #c77dff
+     tipo-galaxia       → cian profundo     #4ae2ff
+     tipo-planeta       → ámbar caliente    #ff9f4b
+     tipo-satelite      → metálico          #a0b8cc
+     tipo-constelacion  → blanco estelar    #f0f0ff
+     tipo-concepto      → azul académico    #7eb8ff
+     tipo-observacion   → verde cuaderno    #7dff9f
+
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   VARIABLES POR TIPO
+   ══════════════════════════════════════════ */
+
+/* ── ESTRELLA ── Sirio, Vega, Betelgeuse */
+.theme-dark .tipo-estrella {
+  --qt-accent:      #ffd966;
+  --qt-glow:        rgba(255,217,102,0.32);
+  --qt-glow-dim:    rgba(255,217,102,0.10);
+  --qt-border:      rgba(255,217,102,0.30);
+  --qt-icon:        '★';
+  --qt-label:       'ESTRELLA';
+  --qt-bg:          rgba(30,22,0,0.4);
+}
+
+/* ── NEBULOSA ── Orión, Crab, Helix */
+.theme-dark .tipo-nebulosa {
+  --qt-accent:      #c77dff;
+  --qt-glow:        rgba(199,125,255,0.30);
+  --qt-glow-dim:    rgba(199,125,255,0.10);
+  --qt-border:      rgba(199,125,255,0.28);
+  --qt-icon:        '✦';
+  --qt-label:       'NEBULOSA';
+  --qt-bg:          rgba(20,0,35,0.4);
+}
+
+/* ── GALAXIA ── Andrómeda, M87, Sombrero */
+.theme-dark .tipo-galaxia {
+  --qt-accent:      #4ae2ff;
+  --qt-glow:        rgba(74,226,255,0.28);
+  --qt-glow-dim:    rgba(74,226,255,0.09);
+  --qt-border:      rgba(74,226,255,0.28);
+  --qt-icon:        '⬡';
+  --qt-label:       'GALAXIA';
+  --qt-bg:          rgba(0,18,30,0.4);
+}
+
+/* ── PLANETA ── Júpiter, Saturno, Marte */
+.theme-dark .tipo-planeta {
+  --qt-accent:      #ff9f4b;
+  --qt-glow:        rgba(255,159,75,0.28);
+  --qt-glow-dim:    rgba(255,159,75,0.09);
+  --qt-border:      rgba(255,159,75,0.28);
+  --qt-icon:        '◯';
+  --qt-label:       'PLANETA';
+  --qt-bg:          rgba(30,12,0,0.4);
+}
+
+/* ── SATÉLITE ── Luna, Titán, Europa */
+.theme-dark .tipo-satelite {
+  --qt-accent:      #a0b8cc;
+  --qt-glow:        rgba(160,184,204,0.22);
+  --qt-glow-dim:    rgba(160,184,204,0.07);
+  --qt-border:      rgba(160,184,204,0.22);
+  --qt-icon:        '◎';
+  --qt-label:       'SATÉLITE';
+  --qt-bg:          rgba(8,12,18,0.5);
+}
+
+/* ── CONSTELACIÓN ── Orión, Escorpio, Cruz del Sur */
+.theme-dark .tipo-constelacion {
+  --qt-accent:      #f0f0ff;
+  --qt-glow:        rgba(240,240,255,0.22);
+  --qt-glow-dim:    rgba(240,240,255,0.07);
+  --qt-border:      rgba(240,240,255,0.22);
+  --qt-icon:        '⊹';
+  --qt-label:       'CONSTELACIÓN';
+  --qt-bg:          rgba(5,5,15,0.5);
+}
+
+/* ── CONCEPTO ── Diagrama HR, Ley de Hubble */
+.theme-dark .tipo-concepto {
+  --qt-accent:      #7eb8ff;
+  --qt-glow:        rgba(126,184,255,0.25);
+  --qt-glow-dim:    rgba(126,184,255,0.08);
+  --qt-border:      rgba(126,184,255,0.25);
+  --qt-icon:        '◆';
+  --qt-label:       'CONCEPTO';
+  --qt-bg:          rgba(0,8,22,0.5);
+}
+
+/* ── OBSERVACIÓN ── Registros de campo */
+.theme-dark .tipo-observacion {
+  --qt-accent:      #7dff9f;
+  --qt-glow:        rgba(125,255,159,0.22);
+  --qt-glow-dim:    rgba(125,255,159,0.07);
+  --qt-border:      rgba(125,255,159,0.22);
+  --qt-icon:        '◉';
+  --qt-label:       'OBSERVACIÓN';
+  --qt-bg:          rgba(0,15,5,0.5);
+}
+
+/* ══════════════════════════════════════════
+   ESTILOS COMUNES PARA TODOS LOS TIPOS
+   ══════════════════════════════════════════ */
+
+/* H1 con color de tipo */
+.theme-dark [class*="tipo-"] .markdown-rendered h1 {
+  color:       var(--qt-accent, #ffffff);
+  text-shadow: 0 0 30px var(--qt-glow, transparent),
+               0 0 60px var(--qt-glow-dim, transparent);
+}
+
+.theme-dark [class*="tipo-"] .markdown-rendered h1::after {
+  background: linear-gradient(
+    90deg,
+    transparent              0%,
+    var(--qt-glow-dim, transparent) 10%,
+    var(--qt-accent, #ffffff)       50%,
+    var(--qt-glow-dim, transparent) 90%,
+    transparent              100%
+  ) !important;
+}
+
+.theme-dark [class*="tipo-"] .markdown-rendered h1::before {
+  color: var(--qt-accent, #ffffff) !important;
+  text-shadow:
+    0 0 6px var(--qt-accent, #ffffff),
+    0 0 16px var(--qt-glow, transparent) !important;
+}
+
+/* H2 con acento de tipo */
+.theme-dark [class*="tipo-"] .markdown-rendered h2 {
+  color: color-mix(in srgb, var(--qt-accent) 60%, #ffffff 40%);
+}
+
+.theme-dark [class*="tipo-"] .markdown-rendered h2::before {
+  color:       var(--qt-accent, #4ae2ff) !important;
+  text-shadow: 0 0 12px var(--qt-glow, transparent) !important;
+}
+
+/* Borde lateral de tipo */
+.theme-dark [class*="tipo-"] .markdown-preview-view,
+.theme-dark [class*="tipo-"] .cm-editor {
+  border-left:  2px solid var(--qt-border, rgba(74,226,255,0.18));
+  padding-left: 1.2em;
+}
+
+/* Tags con color de tipo */
+.theme-dark [class*="tipo-"] .tag {
+  background:   var(--qt-glow-dim, rgba(74,226,255,0.06));
+  border-color: var(--qt-border, rgba(74,226,255,0.18));
+  color:        var(--qt-accent, #4ae2ff);
+}
+
+/* Links con color de tipo */
+.theme-dark [class*="tipo-"] .internal-link {
+  color:              var(--qt-accent, #4ae2ff);
+  border-bottom-color:var(--qt-glow-dim, rgba(74,226,255,0.20));
+}
+
+/* ══════════════════════════════════════════
+   BLOQUE METADATA (frontmatter visible)
+   Muestra el tipo como badge
+   ══════════════════════════════════════════ */
+.theme-dark [class*="tipo-"] .metadata-container {
+  background:    var(--qt-bg, rgba(5,8,20,0.9));
+  border:        1px solid var(--qt-border, rgba(74,226,255,0.12));
+  border-radius: var(--radius-m);
+  box-shadow:    0 0 20px var(--qt-glow-dim, transparent),
+                 0 4px 20px rgba(0,0,0,0.9);
+  position:      relative;
+}
+
+/* Badge de tipo en esquina superior */
+.theme-dark [class*="tipo-"] .metadata-container::before {
+  content:        var(--qt-icon, '✦') ' ' var(--qt-label, 'OBJETO');
+  position:       absolute;
+  top:            -0.52em;
+  right:          1em;
+  font-size:      0.60em;
+  font-family:    var(--font-interface-theme);
+  font-weight:    700;
+  letter-spacing: 0.14em;
+  color:          var(--qt-accent, #4ae2ff);
+  background:     #000000;
+  padding:        0 0.5em;
+  text-shadow:    0 0 8px var(--qt-glow, transparent);
+}
+
+/* Valores del frontmatter con color de tipo */
+.theme-dark [class*="tipo-"] .metadata-property-value {
+  color: color-mix(in srgb, var(--qt-accent) 70%, #708090 30%);
+}
+
+/* ══════════════════════════════════════════
+   EFECTOS ESPECIALES POR TIPO
+   ══════════════════════════════════════════ */
+
+/* ESTRELLA: H1 shimmer */
+.theme-dark .tipo-estrella .markdown-rendered h1 {
+  animation: star-shimmer 4s ease-in-out infinite alternate;
+}
+@keyframes star-shimmer {
+  0%   { text-shadow: 0 0 15px rgba(255,217,102,0.20), 0 0 40px rgba(255,217,102,0.08); }
+  100% { text-shadow: 0 0 25px rgba(255,217,102,0.40), 0 0 70px rgba(255,217,102,0.15); }
+}
+
+/* NEBULOSA: fondo difuso muy sutil */
+.theme-dark .tipo-nebulosa .markdown-preview-view::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 40% at 75% 25%,
+      rgba(120,50,180,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 25% 70%,
+      rgba(80,30,140,0.03) 0%, transparent 70%);
+}
+
+/* GALAXIA: espiral de fondo */
+.theme-dark .tipo-galaxia .markdown-preview-view::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 20% at 55% 50%,
+      rgba(30,150,160,0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 20% 65% at 45% 50%,
+      rgba(20,100,180,0.03) 0%, transparent 70%);
+}
+
+/* OBSERVACIÓN: tipografía cuaderno */
+.theme-dark .tipo-observacion .markdown-preview-view {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size:   0.97em;
+  line-height: 1.85;
+}
+.theme-dark .tipo-observacion .markdown-rendered p {
+  border-bottom: 1px solid rgba(125,255,159,0.05);
+  padding-bottom:0.5em;
+}
+
+/* CONCEPTO: letra capital */
+.theme-dark .tipo-concepto .markdown-rendered p:first-of-type::first-letter {
+  font-size:   2.6em;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  color:       #7eb8ff;
+  float:       left;
+  line-height: 0.80;
+  margin:      0.05em 0.1em 0 0;
+  text-shadow: 0 0 20px rgba(126,184,255,0.35);
+}
+
+/* CONSTELACIÓN: líneas decorativas en H2 */
+.theme-dark .tipo-constelacion .markdown-rendered h2::before {
+  content: '⊹';
+}
+.theme-dark .tipo-constelacion .markdown-rendered h3::before {
+  content: '· · ·';
+  font-size: 0.5em;
+  letter-spacing: 0.3em;
+  color: rgba(240,240,255,0.35);
+}
