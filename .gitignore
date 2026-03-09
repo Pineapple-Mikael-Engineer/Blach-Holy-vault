@@ -18,6 +18,7 @@ Thumbs.db␍
 # === Cache de plugins ===␍
 .obsidian/cache␍
 .obsidian/workspace␍
+.obsidian/workspace
 ␍
 # === Archivos de sincronización si los usas ===␍
 .obsidian/sync.json␍
