@@ -1,129 +1,367 @@
 /* ═══════════════════════════════════════════════════════════════
-   COSMIC-DUST.CSS
-   Estrellas tenues — Polvo cósmico en el vacío
-   UNA sola capa · Opacidad 0.15 · Sin espectáculo
-   Solo se nota cuando dejas de leer
+   GARGANTUA.CSS — v5
+   Gargantua confinado al área de notas — sidebar intacto.
+
+   FIX vs v4:
+   ✗ body::before/after con position:fixed → cubría TODO Obsidian
+   ✓ .mod-root::before/after con position:absolute → solo el área
+     central donde están las notas. Sidebar, ribbon, status bar
+     permanecen con sus fondos normales.
+   ✗ Transparencia en .workspace, .workspace-split, etc.
+   ✓ Solo transparente lo que está dentro del área de contenido.
    ═══════════════════════════════════════════════════════════════ */
 
-/* ══════════════════════════════════════════
-   CAPA ÚNICA DE ESTRELLAS
-   Posición fija, pointer-events none
-   Drift ultralento: 90 segundos por ciclo
-   ══════════════════════════════════════════ */
-.theme-dark .workspace::before {
+
+/* ══════════════════════════════════════════════════════════════
+   TRANSPARENCIA — toda la cadena dentro de .mod-root
+   
+   .mod-root es el contenedor central de notas.
+   .mod-left-split y .mod-right-split son sus HERMANOS en el DOM,
+   no sus hijos — por eso transparentar todo dentro de .mod-root
+   no afecta al sidebar ni al ribbon.
+   
+   Cadena completa que debe ser transparente:
+   .mod-root
+     → .workspace-split
+       → .workspace-tabs
+         → .workspace-leaf
+           → .workspace-leaf-content
+             → .view-content
+               → .markdown-source-view / .markdown-reading-view
+                 → .cm-editor → .cm-scroller → .cm-content
+                 → .markdown-preview-view
+   ══════════════════════════════════════════════════════════════ */
+body.theme-dark .mod-root,
+body.theme-dark .mod-root .workspace-split,
+body.theme-dark .mod-root .workspace-tabs,
+body.theme-dark .mod-root .workspace-tab-container,
+body.theme-dark .mod-root .workspace-leaf,
+body.theme-dark .mod-root .workspace-leaf-content,
+body.theme-dark .mod-root .view-content,
+body.theme-dark .mod-root .markdown-source-view,
+body.theme-dark .mod-root .markdown-reading-view,
+body.theme-dark .mod-root .cm-editor,
+body.theme-dark .mod-root .cm-scroller,
+body.theme-dark .mod-root .cm-content,
+body.theme-dark .mod-root .markdown-preview-view {
+  background-color: transparent !important;
+}
+
+/* .mod-root necesita position:relative para anclar
+   los pseudo-elementos, y el negro de fondo real */
+body.theme-dark .mod-root {
+  position: relative !important;
+  background-color: #000000 !important;
+  overflow: hidden;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CAPA 1 — GARGANTUA + CAMPO ESTELAR (.mod-root::before)
+   position: absolute → confinado al .mod-root exactamente.
+   Todo en un solo pseudo-elemento para compartir el negro.
+   ══════════════════════════════════════════════════════════════ */
+body.theme-dark .mod-root::before {
   content: '';
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.15;
+  will-change: transform;
+  background-color: #000000;
 
-  /* 48 puntos blancos distribuidos — tamaño entre 0.8px y 1.2px */
   background-image:
-    /* Puntos 1px */
-    radial-gradient(1px 1px at  4%  6%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 11% 22%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 17% 48%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 23% 81%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 29% 13%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 35% 67%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 41% 34%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 46% 90%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 52%  2%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 58% 55%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 64% 28%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 70% 74%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 76% 17%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 82% 62%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 88%  9%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 94% 43%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at  7% 39%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 13% 86%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 19% 60%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 26% 28%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 32% 95%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 38%  5%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 44% 51%, #ffffff 0%, transparent 100%),
-    radial-gradient(1px 1px at 50% 77%, #ffffff 0%, transparent 100%),
-    /* Puntos más pequeños (0.8px — casi imperceptibles) */
-    radial-gradient(0.8px 0.8px at  8% 15%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 21% 70%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 33% 38%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 47%  8%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 55% 82%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 67% 44%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 79% 23%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 91% 68%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at  3% 55%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 15% 33%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 27% 92%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 40% 19%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 53% 64%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 61%  3%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 73% 57%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 85% 88%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 97% 31%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at  6% 76%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 18% 47%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 30%  1%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 42% 84%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 57% 36%, #ccddff 0%, transparent 100%),
-    radial-gradient(0.8px 0.8px at 69% 13%, #ccddff 0%, transparent 100%);
 
-  /* Deriva ultralenta — 90 segundos */
-  animation: cosmic-dust-drift 90s linear infinite;
+    /* ── HALO EXTERIOR ─────────────────────────────────────── */
+    radial-gradient(460px 460px at 70% 80%,
+      transparent 0%, transparent 60%,
+      rgba(255,230,100,0.07) 68%,
+      rgba(255,248,160,0.12) 74%,
+      rgba(255,255,200,0.07) 80%,
+      transparent 87%
+    ),
+
+    /* ── DISCO PRINCIPAL ───────────────────────────────────── */
+    radial-gradient(370px 370px at 70% 80%,
+      transparent 0%, transparent 50%,
+      rgba(255,200,60,0.30)  56%,
+      rgba(255,238,130,0.55) 60%,
+      rgba(255,252,190,0.75) 63%,
+      rgba(255,255,220,0.88) 66%,
+      rgba(255,255,255,0.95) 68%,
+      rgba(255,250,210,0.75) 71%,
+      rgba(255,220,110,0.38) 75%,
+      transparent 81%
+    ),
+
+    /* ── ANILLO DE EINSTEIN ────────────────────────────────────
+       Físicamente: imagen del disco inferior lensada 180°
+       alrededor del horizonte. Aparece como un arco fino y
+       brillante que rodea el borde superior del agujero negro.
+       Más intenso en los laterales (90° y 270°) donde la
+       curvatura de la lente es máxima.
+
+       TÉCNICA: dos radiales en el mismo centro con radios muy
+       próximos — el espacio entre ellos forma el arco.
+       El anillo está levemente desplazado ARRIBA del centro
+       del horizonte para que asome por encima del negro.
+
+       Centro del horizonte: 70% 80%
+       El anillo se centra en 70% 78.5% (1.5% arriba = ~15px)
+       Radio interno:  207px  Radio externo: 213px → anillo 6px
+       ──────────────────────────────────────────────────────── */
+
+    /* Glow exterior — halo suave alrededor del anillo */
+    radial-gradient(226px 226px at 70% 78.5%,
+      transparent               0%,
+      transparent              87%,
+      rgba(255,240,180,0.06)   89%,
+      rgba(255,252,210,0.14)   91%,
+      rgba(255,255,240,0.18)   93%,
+      rgba(255,252,210,0.12)   95%,
+      rgba(255,240,180,0.05)   97%,
+      transparent             100%
+    ),
+
+    /* Anillo brillante — la línea fina blanca */
+    radial-gradient(218px 218px at 70% 78.5%,
+      transparent               0%,
+      transparent              91.5%,
+      rgba(255,255,220,0.50)   92.5%,
+      rgba(255,255,255,0.95)   94%,
+      rgba(255,255,255,1.00)   95%,
+      rgba(255,255,255,0.95)   95.8%,
+      rgba(255,255,220,0.40)   96.8%,
+      transparent              98%
+    ),
+
+    /* Intensificadores laterales — los puntos del anillo donde
+       la lente es más fuerte (90° izq y 90° der del horizonte) */
+    /* Lateral izquierdo */
+    radial-gradient(8px 8px at 56.8% 78.5%,
+      rgba(255,255,255,1.00)  0%,
+      rgba(255,255,220,0.80) 40%,
+      rgba(255,240,180,0.30) 70%,
+      transparent            100%
+    ),
+    /* Lateral derecho */
+    radial-gradient(8px 8px at 83.2% 78.5%,
+      rgba(255,255,255,1.00)  0%,
+      rgba(255,255,220,0.80) 40%,
+      rgba(255,240,180,0.30) 70%,
+      transparent            100%
+    ),
+    /* Superior — punto más visible del arco (polo norte del horizonte) */
+    radial-gradient(6px 6px at 70% 63.5%,
+      rgba(255,255,255,0.90)  0%,
+      rgba(255,255,220,0.60) 50%,
+      transparent            100%
+    ),
+
+    /* ── ESTRELLAS DISTORSIONADAS ZONA A (~4:1) ────────────── */
+    radial-gradient(14px 3px   at 57% 64%, rgba(255,255,255,0.92), transparent 6px),
+    radial-gradient(12px 2.5px at 55% 66%, rgba(255,255,255,0.85), transparent 5px),
+    radial-gradient(10px 2px   at 54% 68%, rgba(255,255,255,0.78), transparent 4px),
+    radial-gradient(14px 3px   at 83% 64%, rgba(255,255,255,0.92), transparent 6px),
+    radial-gradient(12px 2.5px at 85% 66%, rgba(255,255,255,0.85), transparent 5px),
+    radial-gradient(10px 2px   at 86% 68%, rgba(255,255,255,0.78), transparent 4px),
+    radial-gradient(3px 12px   at 49% 77%, rgba(255,255,255,0.88), transparent 5px),
+    radial-gradient(3px 10px   at 48% 81%, rgba(255,255,255,0.78), transparent 4px),
+    radial-gradient(3px 12px   at 91% 77%, rgba(255,255,255,0.88), transparent 5px),
+    radial-gradient(3px 10px   at 92% 81%, rgba(255,255,255,0.78), transparent 4px),
+    radial-gradient(10px 3px   at 54% 90%, rgba(255,255,255,0.82), transparent 5px),
+    radial-gradient(9px  2.5px at 56% 92%, rgba(255,255,255,0.72), transparent 4px),
+    radial-gradient(10px 3px   at 86% 90%, rgba(255,255,255,0.82), transparent 5px),
+    radial-gradient(9px  2.5px at 84% 92%, rgba(255,255,255,0.72), transparent 4px),
+
+    /* ── ZONA B (~8:1) ─────────────────────────────────────── */
+    radial-gradient(20px 2px   at 58% 66%, rgba(255,252,220,0.95), transparent 5px),
+    radial-gradient(18px 1.8px at 56% 68%, rgba(255,255,230,0.88), transparent 4px),
+    radial-gradient(16px 1.6px at 54% 70%, rgba(255,250,210,0.80), transparent 4px),
+    radial-gradient(20px 2px   at 82% 66%, rgba(255,252,220,0.95), transparent 5px),
+    radial-gradient(18px 1.8px at 84% 68%, rgba(255,255,230,0.88), transparent 4px),
+    radial-gradient(16px 1.6px at 86% 70%, rgba(255,250,210,0.80), transparent 4px),
+    radial-gradient(2px 18px   at 50% 78%, rgba(255,252,220,0.92), transparent 4px),
+    radial-gradient(1.8px 16px at 49% 82%, rgba(255,255,230,0.85), transparent 3px),
+    radial-gradient(2px 18px   at 90% 78%, rgba(255,252,220,0.92), transparent 4px),
+    radial-gradient(1.8px 16px at 91% 82%, rgba(255,255,230,0.85), transparent 3px),
+    radial-gradient(16px 2px   at 56% 91%, rgba(255,248,208,0.88), transparent 4px),
+    radial-gradient(14px 1.8px at 58% 93%, rgba(255,245,200,0.78), transparent 4px),
+    radial-gradient(16px 2px   at 84% 91%, rgba(255,248,208,0.88), transparent 4px),
+    radial-gradient(14px 1.8px at 82% 93%, rgba(255,245,200,0.78), transparent 4px),
+
+    /* ── ZONA C (~12:1) extremo ────────────────────────────── */
+    radial-gradient(28px 1.5px at 59% 68%, rgba(255,255,240,0.98), transparent 4px),
+    radial-gradient(26px 1.2px at 57% 70%, rgba(255,255,235,0.90), transparent 3px),
+    radial-gradient(28px 1.5px at 81% 68%, rgba(255,255,240,0.98), transparent 4px),
+    radial-gradient(26px 1.2px at 83% 70%, rgba(255,255,235,0.90), transparent 3px),
+    radial-gradient(1.5px 26px at 51% 79%, rgba(255,255,240,0.95), transparent 3px),
+    radial-gradient(1.2px 24px at 50% 83%, rgba(255,255,235,0.88), transparent 3px),
+    radial-gradient(1.5px 26px at 89% 79%, rgba(255,255,240,0.95), transparent 3px),
+    radial-gradient(1.2px 24px at 90% 83%, rgba(255,255,235,0.88), transparent 3px),
+    radial-gradient(24px 1.5px at 59% 92%, rgba(255,252,225,0.92), transparent 4px),
+    radial-gradient(24px 1.5px at 81% 92%, rgba(255,252,225,0.92), transparent 4px),
+
+    /* ── ZONA D — DUPLICADOS FANTASMA (redshift cálido) ────── */
+    radial-gradient(16px 2px   at 60% 69%, rgba(255,210,150,0.55), transparent 4px),
+    radial-gradient(14px 1.8px at 58% 71%, rgba(255,200,130,0.45), transparent 3px),
+    radial-gradient(16px 2px   at 80% 69%, rgba(255,210,150,0.55), transparent 4px),
+    radial-gradient(14px 1.8px at 82% 71%, rgba(255,200,130,0.45), transparent 3px),
+    radial-gradient(2px 14px   at 52% 80%, rgba(255,205,145,0.50), transparent 3px),
+    radial-gradient(2px 12px   at 51% 84%, rgba(255,195,125,0.40), transparent 3px),
+    radial-gradient(2px 14px   at 88% 80%, rgba(255,205,145,0.50), transparent 3px),
+    radial-gradient(2px 12px   at 89% 84%, rgba(255,195,125,0.40), transparent 3px),
+
+    /* ── PHOTON SPHERE ─────────────────────────────────────── */
+    radial-gradient(218px 218px at 70% 80%,
+      transparent 0%, transparent 83%,
+      rgba(255,235,160,0.10) 87%,
+      rgba(255,250,200,0.20) 91%,
+      rgba(255,255,255,0.28) 94%,
+      rgba(255,250,200,0.12) 97%,
+      transparent 100%
+    ),
+
+    /* ── HORIZONTE DE SUCESOS ──────────────────────────────── */
+    radial-gradient(200px 200px at 70% 80%,
+      #000000 0%,
+      #000000 90%,
+      transparent 100%
+    ),
+
+    /* ══════════════════════════════════════════════════════════
+       CAMPO ESTELAR — al final de la lista = detrás de todo
+       ══════════════════════════════════════════════════════════ */
+
+    /* Grandes */
+    radial-gradient(3px   3px   at 12% 18%, rgba(255,255,255,0.95), transparent 6px),
+    radial-gradient(2.5px 2.5px at 33% 72%, rgba(255,255,255,0.90), transparent 5px),
+    radial-gradient(2.8px 2.8px at  4% 55%, rgba(255,255,255,0.88), transparent 6px),
+    radial-gradient(3px   3px   at 52%  9%, rgba(255,255,255,0.92), transparent 6px),
+    radial-gradient(2.5px 2.5px at 24% 91%, rgba(255,255,255,0.85), transparent 5px),
+    radial-gradient(2.8px 2.8px at 96%  8%, rgba(255,255,255,0.92), transparent 6px),
+    radial-gradient(3px   3px   at 45% 78%, rgba(255,255,255,0.88), transparent 6px),
+    radial-gradient(2.5px 2.5px at  7% 34%, rgba(255,255,255,0.90), transparent 5px),
+    radial-gradient(2.8px 2.8px at 88% 62%, rgba(255,255,255,0.88), transparent 6px),
+    radial-gradient(3px   3px   at 62% 42%, rgba(255,255,255,0.92), transparent 6px),
+    /* Medianas */
+    radial-gradient(1.8px 1.8px at 17% 48%, rgba(240,245,255,0.75), transparent 4px),
+    radial-gradient(1.6px 1.6px at 42% 31%, rgba(255,240,210,0.70), transparent 4px),
+    radial-gradient(1.7px 1.7px at  3% 29%, rgba(255,245,220,0.68), transparent 4px),
+    radial-gradient(1.8px 1.8px at 58% 87%, rgba(240,245,255,0.72), transparent 4px),
+    radial-gradient(1.6px 1.6px at 38%  4%, rgba(220,230,255,0.70), transparent 4px),
+    radial-gradient(1.7px 1.7px at 15% 67%, rgba(240,245,255,0.68), transparent 4px),
+    radial-gradient(1.8px 1.8px at 29% 11%, rgba(255,240,210,0.65), transparent 4px),
+    radial-gradient(1.6px 1.6px at 74% 23%, rgba(220,230,255,0.68), transparent 4px),
+    radial-gradient(1.7px 1.7px at 50% 58%, rgba(255,245,220,0.62), transparent 4px),
+    radial-gradient(1.8px 1.8px at 84% 84%, rgba(240,245,255,0.65), transparent 4px),
+    radial-gradient(1.6px 1.6px at  9% 77%, rgba(255,240,210,0.60), transparent 4px),
+    /* Pequeñas */
+    radial-gradient(1px 1px at  8% 15%, rgba(255,255,255,0.55), transparent 3px),
+    radial-gradient(1px 1px at 23% 81%, rgba(220,230,255,0.50), transparent 3px),
+    radial-gradient(1px 1px at 51% 44%, rgba(255,240,220,0.50), transparent 3px),
+    radial-gradient(1px 1px at 31% 13%, rgba(220,230,255,0.52), transparent 3px),
+    radial-gradient(1px 1px at  4% 82%, rgba(255,255,255,0.50), transparent 3px),
+    radial-gradient(1px 1px at 46% 97%, rgba(220,230,255,0.45), transparent 3px),
+    radial-gradient(1px 1px at 19% 37%, rgba(255,255,255,0.52), transparent 3px),
+    radial-gradient(1px 1px at 57% 68%, rgba(255,240,220,0.42), transparent 3px),
+    radial-gradient(1px 1px at 78% 14%, rgba(255,255,255,0.48), transparent 3px),
+    radial-gradient(1px 1px at 93% 48%, rgba(220,230,255,0.45), transparent 3px),
+    radial-gradient(1px 1px at 35% 57%, rgba(255,240,220,0.44), transparent 3px),
+    radial-gradient(1px 1px at 66%  3%, rgba(255,255,255,0.50), transparent 3px),
+    radial-gradient(1px 1px at 14% 92%, rgba(220,230,255,0.42), transparent 3px),
+    radial-gradient(1px 1px at 88% 33%, rgba(255,240,220,0.46), transparent 3px),
+    /* Polvo */
+    radial-gradient(0.8px 0.8px at 29% 63%, rgba(200,220,255,0.30), transparent 2px),
+    radial-gradient(0.8px 0.8px at 47% 12%, rgba(210,230,255,0.28), transparent 2px),
+    radial-gradient(0.8px 0.8px at 11% 44%, rgba(200,220,255,0.25), transparent 2px),
+    radial-gradient(0.8px 0.8px at 35% 95%, rgba(210,230,255,0.22), transparent 2px),
+    radial-gradient(0.8px 0.8px at  2% 74%, rgba(210,230,255,0.22), transparent 2px),
+    radial-gradient(0.8px 0.8px at 54% 21%, rgba(200,220,255,0.25), transparent 2px),
+    radial-gradient(0.8px 0.8px at 72% 76%, rgba(210,230,255,0.22), transparent 2px),
+    radial-gradient(0.8px 0.8px at 91% 19%, rgba(200,220,255,0.24), transparent 2px),
+    radial-gradient(0.8px 0.8px at 16% 53%, rgba(210,230,255,0.20), transparent 2px);
+
+  animation: gargantua-breathe 220s ease-in-out infinite;
 }
 
-@keyframes cosmic-dust-drift {
-  from { background-position: 0px 0px; }
-  to   { background-position: 80px 40px; }
+/* Solo translate (sin scale): el scale obligaba a re-rasterizar la
+   capa de ~100 gradientes en cada frame; translate se compone en GPU. */
+@keyframes gargantua-breathe {
+  0%   { transform: translate(0px,  0px); }
+  20%  { transform: translate(2px, -2px); }
+  45%  { transform: translate(-3px, 3px); }
+  70%  { transform: translate(2px, -1px); }
+  100% { transform: translate(0px,  0px); }
 }
 
-/* ══════════════════════════════════════════
-   VARIANTE: Sin animación (para preferir)
-   Activar con: body.reduce-motion .theme-dark
-   ══════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   CAPA 2 — PARTÍCULAS ORBITANDO (.mod-root::after)
+   También confinadas al área de notas.
+   ══════════════════════════════════════════════════════════════ */
+body.theme-dark .mod-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.20;
+  will-change: transform;
+  background-image:
+    radial-gradient(1.5px 1.5px at 69% 79%, rgba(255,255,255,0.75), transparent 3px),
+    radial-gradient(1px   1px   at 71% 81%, rgba(255,255,210,0.65), transparent 2px),
+    radial-gradient(1.2px 1.2px at 68% 82%, rgba(255,255,255,0.70), transparent 2px),
+    radial-gradient(1px   1px   at 72% 78%, rgba(255,245,210,0.60), transparent 2px),
+    radial-gradient(1.3px 1.3px at 67% 76%, rgba(255,255,255,0.65), transparent 3px),
+    radial-gradient(1px   1px   at 73% 83%, rgba(255,240,190,0.55), transparent 2px);
+  animation: particles-orbit 18s linear infinite;
+}
+
+@keyframes particles-orbit {
+  0%   { transform: translate(0px,  0px) rotate(0deg);  opacity: 0.14; }
+  25%  { transform: translate(-2px, 2px) rotate(2deg);  opacity: 0.22; }
+  50%  { transform: translate(0px,  3px) rotate(-1deg); opacity: 0.18; }
+  75%  { transform: translate(2px,  1px) rotate(1deg);  opacity: 0.24; }
+  100% { transform: translate(0px,  0px) rotate(0deg);  opacity: 0.14; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   TEXTO LEGIBLE sobre el fondo
+   ══════════════════════════════════════════════════════════════ */
+body.theme-dark .cm-line,
+body.theme-dark .markdown-preview-view p,
+body.theme-dark .markdown-preview-view li,
+body.theme-dark .markdown-preview-view h1,
+body.theme-dark .markdown-preview-view h2,
+body.theme-dark .markdown-preview-view h3,
+body.theme-dark .markdown-preview-view h4,
+body.theme-dark .markdown-preview-view h5 {
+  color:       #ffffff !important;
+  text-shadow:
+    0 0 10px rgba(0,0,0,1),
+    0 0 20px rgba(0,0,0,0.95),
+    0 1px  4px rgba(0,0,0,1);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   SIN MOVIMIENTO
+   ══════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
-  .theme-dark .workspace::before {
+  body.theme-dark .mod-root::before,
+  body.theme-dark .mod-root::after {
     animation: none;
+    will-change: auto;
   }
 }
 
-/* ══════════════════════════════════════════
-   FONDO SIDEBAR: Absolutamente negro
-   Las estrellas no compiten con la navegación
-   ══════════════════════════════════════════ */
-.theme-dark .workspace-ribbon::before,
-.theme-dark .nav-header::before {
-  /* Sin estrellas en sidebar */
-  display: none;
-}
 
-/* ══════════════════════════════════════════
-   GRADIENTE RADIAL MUY SUTIL en el fondo
-   Solo en el área de contenido — da sensación
-   de profundidad espacial sin color visible
-   ══════════════════════════════════════════ */
-.theme-dark .workspace-leaf-content::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 50%,
-      rgba(5,10,25,0.30) 0%,
-      rgba(0,0,0,0)     60%,
-      rgba(0,0,0,0.25) 100%
-    );
-}
-
-/* ══════════════════════════════════════════
-   INSTRUCCIÓN DE AJUSTE DE BRILLO
-   Para aumentar opacidad de estrellas:
-     cambiar opacity: 0.15 → 0.25 (más visibles)
-   Para reducirlas aún más:
-     cambiar opacity: 0.15 → 0.08 (apenas fantasmas)
-   Para eliminarlas completamente:
-     .theme-dark .workspace::before { display: none; }
-   ══════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   PERSONALIZACIÓN
+   POSICIÓN: busca "at 70% 80%" en .mod-root::before
+     at 50% 50% = centro  |  at 70% 80% = abajo-derecha
+   TAMAÑO:  200px = horizonte | 370px = disco | escalar juntos
+   BRILLO:  rgba(..., 0.95) del disco → bajar a 0.60 si es mucho
+   ══════════════════════════════════════════════════════════════ */

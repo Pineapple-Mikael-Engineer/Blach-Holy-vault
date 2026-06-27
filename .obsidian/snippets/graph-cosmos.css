@@ -1,0 +1,428 @@
+/* ═══════════════════════════════════════════════════════════════
+   GRAPH-COSMOS.CSS — v2 (selectores corregidos)
+   Obsidian Graph View · Cartografía Estelar Profunda
+
+   ESTRUCTURA REAL DEL DOM (Obsidian 1.4+):
+   .workspace-leaf-content[data-type="graph"]
+     └── .view-content
+          └── .graph-view-outer        ← contenedor del grafo
+               ├── canvas              ← renderizado por JS
+               └── .graph-controls     ← panel de controles
+
+   POR QUÉ EL ANTERIOR NO SE VEÍA:
+   1. El canvas tiene background negro pintado por JS —
+      necesita background: transparent !important para que
+      el ::before del contenedor sea visible
+   2. Los color-fill sin !important perdían ante el tema base
+   3. El selector de estrellitas apuntaba al contenedor padre,
+      no a .graph-view-outer que es quien envuelve el canvas
+
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════
+   1. CANVAS TRANSPARENTE — crítico
+   Sin esto, el canvas negro tapa TODO lo de abajo
+   ══════════════════════════════════════════════════════════ */
+
+.theme-dark .graph-view-outer canvas {
+  background: transparent !important;
+}
+
+/* El fondo real lo pone el contenedor */
+.theme-dark .graph-view-outer {
+  background: #000000;
+  position:   relative;  /* necesario para ::before */
+}
+
+/* Fondo del view-content también negro */
+.theme-dark .workspace-leaf-content[data-type="graph"] .view-content,
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .view-content {
+  background: #000000;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   2. CAMPO ESTELAR DE FONDO
+   ::before en .graph-view-outer — detrás del canvas
+   transparente ahora sí visible
+   ══════════════════════════════════════════════════════════ */
+
+.theme-dark .graph-view-outer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+
+  /* Tres capas espectrales de estrellas:
+     Blanco-azul (O/B) · Blanco-amarillo (F/G) · Polvo (tenue) */
+  background-image:
+    /* Estrellas brillantes — tipo O/B */
+    radial-gradient(1.3px 1.3px at  5%  8%, rgba(200,228,255,0.85) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 22% 31%, rgba(210,232,255,0.78) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 46% 11%, rgba(225,238,255,0.82) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 70% 54%, rgba(205,228,255,0.76) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 87% 21%, rgba(215,232,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 14% 77%, rgba(200,228,255,0.74) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 61% 87%, rgba(218,234,255,0.78) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 93% 66%, rgba(205,228,255,0.72) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 38% 48%, rgba(220,236,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 79%  3%, rgba(210,230,255,0.70) 0%, transparent 100%),
+    /* Estrellas medias — tipo F/G (tinte amarillo-blanco) */
+    radial-gradient(1px 1px at  3% 43%, rgba(255,248,215,0.52) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 16%, rgba(255,244,205,0.48) 0%, transparent 100%),
+    radial-gradient(1px 1px at 18% 62%, rgba(200,228,255,0.44) 0%, transparent 100%),
+    radial-gradient(1px 1px at 27% 88%, rgba(200,228,255,0.46) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 37%, rgba(255,248,215,0.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 43% 71%, rgba(200,228,255,0.44) 0%, transparent 100%),
+    radial-gradient(1px 1px at 52% 23%, rgba(255,244,205,0.42) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 60%, rgba(200,228,255,0.38) 0%, transparent 100%),
+    radial-gradient(1px 1px at 68%  4%, rgba(200,228,255,0.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 76% 81%, rgba(255,248,215,0.41) 0%, transparent 100%),
+    radial-gradient(1px 1px at 83% 38%, rgba(200,228,255,0.43) 0%, transparent 100%),
+    radial-gradient(1px 1px at 91% 92%, rgba(200,228,255,0.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 29% 55%, rgba(255,244,205,0.38) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 95%, rgba(200,228,255,0.42) 0%, transparent 100%),
+    /* Polvo interestelar — casi imperceptible */
+    radial-gradient(0.8px 0.8px at  8% 53%, rgba(170,195,235,0.28) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 15% 27%, rgba(170,195,235,0.25) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 23% 75%, rgba(170,195,235,0.22) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 31%  5%, rgba(170,195,235,0.26) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 39% 48%, rgba(170,195,235,0.23) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 47% 82%, rgba(170,195,235,0.24) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 54% 16%, rgba(170,195,235,0.27) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 62% 69%, rgba(170,195,235,0.22) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 71% 33%, rgba(170,195,235,0.25) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 78% 57%, rgba(170,195,235,0.23) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 86% 10%, rgba(170,195,235,0.24) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 94% 44%, rgba(170,195,235,0.22) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at  4% 90%, rgba(170,195,235,0.20) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 12% 67%, rgba(170,195,235,0.26) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 20% 41%, rgba(170,195,235,0.23) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 29% 13%, rgba(170,195,235,0.25) 0%, transparent 100%);
+
+  opacity: 0.60;
+  animation: cosmos-field-drift 110s linear infinite;
+}
+
+@keyframes cosmos-field-drift {
+  0%   { transform: translate(0px,   0px);  }
+  25%  { transform: translate(8px,   4px);  }
+  50%  { transform: translate(16px, 10px);  }
+  75%  { transform: translate(7px,  15px);  }
+  100% { transform: translate(0px,   0px);  }
+}
+
+/* Vía Láctea — nebulosa de fondo diagonal */
+.theme-dark .graph-view-outer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 85% 28% at 50% 50%,
+      rgba(18, 28, 68, 0.40)  0%,
+      rgba(8,  14, 36, 0.22) 55%,
+      transparent            100%
+    ),
+    radial-gradient(ellipse 45% 38% at 12% 18%,
+      rgba(35, 18, 75, 0.14)  0%,
+      transparent             70%
+    ),
+    radial-gradient(ellipse 40% 32% at 85% 80%,
+      rgba(12, 30, 75, 0.12)  0%,
+      transparent             70%
+    ),
+    radial-gradient(ellipse 30% 25% at 72% 15%,
+      rgba(8,  22, 55, 0.10)  0%,
+      transparent             70%
+    );
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   3. COLORES DE NODOS — con !important para ganar
+   Obsidian los lee con getComputedStyle() directamente
+   ══════════════════════════════════════════════════════════ */
+
+/* Nodo estándar — estrella de secuencia principal, blanco-azulado */
+.theme-dark .graph-view.color-fill {
+  color: #b8d4ee !important;
+}
+
+/* Borde/outline del nodo — halo frío */
+.theme-dark .graph-view.color-circle {
+  color: rgba(74, 226, 255, 0.50) !important;
+}
+
+/* Nodo enfocado/activo — gigante azul en máxima luminosidad */
+.theme-dark .graph-view.color-fill-focused {
+  color: #ffffff !important;
+}
+
+/* Nodo sin resolver — enana roja apagada */
+.theme-dark .graph-view.color-fill-unresolved {
+  color: #2e1f1f !important;
+}
+
+/* Nodo tenue (feint) — objeto muy distante */
+.theme-dark .graph-view.color-fill-feint {
+  color: rgba(80, 100, 130, 0.35) !important;
+}
+
+/* Tags — nebulosas planetarias, violeta */
+.theme-dark .graph-view.color-fill-tag {
+  color: #9b59ff !important;
+}
+
+/* Adjuntos — asteroides, gris metálico frío */
+.theme-dark .graph-view.color-fill-attachment {
+  color: #3a4a5e !important;
+}
+
+/* Aristas — filamentos gravitacionales, casi invisibles */
+.theme-dark .graph-view.color-line {
+  color: rgba(74, 226, 255, 0.10) !important;
+}
+
+/* Flechas de dirección */
+.theme-dark .graph-view.color-arrow {
+  color: rgba(74, 226, 255, 0.28) !important;
+}
+
+/* Etiquetas de texto bajo los nodos */
+.theme-dark .graph-view.color-text {
+  color: rgba(170, 205, 230, 0.70) !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   4. PANEL DE CONTROLES — Terminal del observatorio
+   Es DOM real, CSS normal, sin !important necesario
+   ══════════════════════════════════════════════════════════ */
+
+.theme-dark .graph-controls {
+  background:      rgba(0, 0, 0, 0.94);
+  border:          1px solid rgba(74, 226, 255, 0.12);
+  border-top:      1px solid rgba(74, 226, 255, 0.30);
+  border-radius:   8px;
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(74, 226, 255, 0.03);
+  backdrop-filter: blur(10px);
+  font-family:     'Outfit', var(--font-interface-theme), sans-serif;
+}
+
+/* Cabeceras de sección */
+.theme-dark .graph-controls .control-section-header,
+.theme-dark .graph-controls .setting-item-heading .setting-item-name {
+  font-size:      0.63em;
+  font-weight:    700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          rgba(74, 226, 255, 0.52);
+  border-bottom:  1px solid rgba(74, 226, 255, 0.07);
+  padding-bottom: 0.35em;
+  margin-bottom:  0.2em;
+}
+
+/* Items */
+.theme-dark .graph-controls .setting-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.025);
+}
+
+.theme-dark .graph-controls .setting-item-name {
+  font-size:   0.78em;
+  color:       rgba(155, 188, 215, 0.82);
+  font-weight: 400;
+}
+
+.theme-dark .graph-controls .setting-item-description {
+  font-size: 0.66em;
+  color:     rgba(70, 90, 115, 0.75);
+}
+
+/* Sliders — controles de enfoque del telescopio */
+.theme-dark .graph-controls input[type="range"] {
+  -webkit-appearance: none;
+  appearance:  none;
+  height:      2px;
+  background:  linear-gradient(90deg,
+    rgba(74,226,255,0.35) 0%,
+    rgba(74,226,255,0.10) 100%
+  );
+  border-radius: 1px;
+  outline: none;
+}
+
+.theme-dark .graph-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance:   none;
+  width:        11px;
+  height:       11px;
+  border-radius:50%;
+  background:   #4ae2ff;
+  box-shadow:
+    0 0 5px rgba(74, 226, 255, 0.65),
+    0 0 12px rgba(74, 226, 255, 0.28);
+  cursor:       pointer;
+  transition:   transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.theme-dark .graph-controls input[type="range"]::-webkit-slider-thumb:hover {
+  transform:  scale(1.35);
+  box-shadow:
+    0 0 9px  rgba(74, 226, 255, 0.90),
+    0 0 20px rgba(74, 226, 255, 0.42);
+}
+
+/* Inputs de texto/búsqueda en el panel */
+.theme-dark .graph-controls input[type="text"],
+.theme-dark .graph-controls input[type="search"] {
+  background:    rgba(4, 7, 18, 0.92);
+  border:        1px solid rgba(74, 226, 255, 0.14);
+  border-radius: 4px;
+  color:         #c0d8ee;
+  font-family:   var(--font-monospace-theme);
+  font-size:     0.78em;
+  padding:       0.28em 0.55em;
+  outline:       none;
+  transition:    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.theme-dark .graph-controls input[type="text"]:focus,
+.theme-dark .graph-controls input[type="search"]:focus {
+  border-color: rgba(74, 226, 255, 0.48);
+  box-shadow:   0 0 8px rgba(74, 226, 255, 0.10);
+}
+
+/* Toggles */
+.theme-dark .graph-controls .checkbox-container {
+  background:    rgba(15, 22, 45, 0.85);
+  border:        1px solid rgba(74, 226, 255, 0.16);
+  border-radius: 10px;
+  transition:    background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.theme-dark .graph-controls .checkbox-container.is-enabled {
+  background:   rgba(74, 226, 255, 0.18);
+  border-color: rgba(74, 226, 255, 0.55);
+  box-shadow:   0 0 7px rgba(74, 226, 255, 0.20);
+}
+
+/* Iconos de acción en el panel */
+.theme-dark .graph-controls .clickable-icon {
+  color:      rgba(74, 226, 255, 0.38);
+  transition: color 0.18s ease;
+}
+.theme-dark .graph-controls .clickable-icon:hover {
+  color: #4ae2ff;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   5. GRAFO LOCAL (localgraph en panel lateral)
+   Misma lógica, selector propio
+   ══════════════════════════════════════════════════════════ */
+
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .graph-view-outer {
+  background: #000000;
+  position:   relative;
+}
+
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .graph-view-outer canvas {
+  background: transparent !important;
+}
+
+.theme-dark .workspace-leaf-content[data-type="localgraph"] .graph-view-outer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  background-image:
+    radial-gradient(1px 1px at 11% 17%, rgba(200,228,255,0.65) 0%, transparent 100%),
+    radial-gradient(1px 1px at 34% 61%, rgba(205,228,255,0.58) 0%, transparent 100%),
+    radial-gradient(1px 1px at 57%  8%, rgba(220,236,255,0.62) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 43%, rgba(200,228,255,0.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, rgba(210,230,255,0.55) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at  6% 72%, rgba(170,195,235,0.32) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 23% 37%, rgba(170,195,235,0.28) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 45% 84%, rgba(170,195,235,0.30) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 66% 25%, rgba(170,195,235,0.26) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 87% 56%, rgba(170,195,235,0.28) 0%, transparent 100%);
+  opacity: 0.50;
+  animation: cosmos-field-drift 130s linear infinite;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   6. ANIMACIÓN DE APERTURA — solo opacity + scale
+   ══════════════════════════════════════════════════════════ */
+
+.theme-dark .workspace-leaf-content[data-type="graph"],
+.theme-dark .workspace-leaf-content[data-type="localgraph"] {
+  animation: graph-emerge 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes graph-emerge {
+  from { opacity: 0; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Respeta la preferencia de movimiento reducido: detiene la deriva
+   continua del campo estelar y la animación de apertura. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-dark .graph-view-outer::before,
+  .theme-dark .workspace-leaf-content[data-type="localgraph"] .graph-view-outer::before {
+    animation: none;
+    will-change: auto;
+  }
+  .theme-dark .workspace-leaf-content[data-type="graph"],
+  .theme-dark .workspace-leaf-content[data-type="localgraph"] {
+    animation: none;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   7. PESTAÑA DEL GRAFO
+   ══════════════════════════════════════════════════════════ */
+
+.theme-dark .workspace-tab-header[data-type="graph"] .workspace-tab-header-inner-title,
+.theme-dark .workspace-tab-header[data-type="localgraph"] .workspace-tab-header-inner-title {
+  font-size:      0.68em;
+  font-weight:    600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color:          rgba(74, 226, 255, 0.55);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   CONFIGURACIÓN RECOMENDADA DEL GRAFO
+
+   Graph Settings → Fuerzas:
+     Center force:   0.05
+     Repel force:    14
+     Link force:     0.06
+     Link distance:  240
+
+   Graph Settings → Visualización:
+     Node size:          1.4
+     Link thickness:     1.0
+     Text fade threshold:1.5
+
+   Groups (para colores por tipo):
+     tag:#tipo-estrella      → #ffd966
+     tag:#tipo-nebulosa      → #c77dff
+     tag:#tipo-galaxia       → #4ae2ff
+     tag:#tipo-planeta       → #ff9f4b
+     tag:#tipo-constelacion  → #f0f0ff
+     tag:#tipo-observacion   → #7dff9f
+     tag:#tipo-concepto      → #7eb8ff
+     tag:#tipo-satelite      → #a0b8cc
+
+   ══════════════════════════════════════════════════════════ */

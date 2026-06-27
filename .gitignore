@@ -1,27 +1,44 @@
-# === Sistema ===␍
-.DS_Store␍
-Thumbs.db␍
-␍
-# === Archivos temporales ===␍
-*.tmp␍
-*.log␍
-␍
-# === Backups de editores ===␍
-*~␍
-*.swp␍
-*.swo␍
-␍
-# === Obsidian workspace (depende del dispositivo) ===␍
-.obsidian/workspace.json␍
-.obsidian/workspace-mobile.json␍
-␍
-# === Cache de plugins ===␍
-.obsidian/cache␍
-.obsidian/workspace␍
+# ═══════════════════════════════════════════════════════════════
+#  .gitignore — Stars vault (Obsidian)
+#  Se versiona: notas (.md), snippets CSS, config de tema/plugins.
+#  Se ignora:   estado de interfaz por dispositivo y archivos basura.
+# ═══════════════════════════════════════════════════════════════
+
+# ── Sistema operativo ──────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ── Archivos temporales y logs ─────────────────────────────────
+*.tmp
+*.temp
+*.log
+*.bak
+
+# ── Backups de editores ────────────────────────────────────────
+*~
+*.swp
+*.swo
+
+# ── Obsidian: estado de interfaz (propio de cada dispositivo) ──
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
 .obsidian/workspace
-␍
-# === Archivos de sincronización si los usas ===␍
-.obsidian/sync.json␍
-␍
-# === Grafico ===␍
+
+# ── Obsidian: caché y datos efímeros ──────────────────────────
+.obsidian/cache
+.obsidian/.cache/
+.obsidian/sync.json
 .obsidian/graph.json
+
+# ── Obsidian: papelera interna ────────────────────────────────
+.trash/
+
+# ── Hot-reload de desarrollo de plugins ───────────────────────
+.obsidian/plugins/*/.hotreload
+.hotreload
